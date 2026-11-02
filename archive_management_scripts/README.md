@@ -1,6 +1,6 @@
 # HF Radar Archive Management
 
-Bash script (run at the archive/Axiom) to organizing incoming HF radar files from site operators.
+Bash script (run at the archive by TetraTech) to organizing incoming HF radar files from site operators.
 Leverages rsync and inotifywait.
 
 ## SITE OPERATORS DO NOT NEED TO RUN OR INSTALL THIS SCRIPT ##
