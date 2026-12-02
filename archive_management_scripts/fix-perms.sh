@@ -8,15 +8,15 @@ if [ "$THIS_SCRIPT" -ef "$INPUT_FILE" ]; then
     exit 2;
 fi
 
+if [[ ! "$INPUT_FILE" =~ \.(plist|txt|rs)$ ]]; then
+    echo "$INPUT_FILE has unexpected extension" 1>&2;
+    exit 3;
+fi
+
 if [ -r "$INPUT_FILE" ]; then
     # No work to be done, already readable
     exit 0;
 fi
 
-if [[ "$INPUT_FILE" =~ \.(plist|txt|rs)$ ]]; then
-    doas /usr/bin/chmod o+r "$INPUT_FILE"
-    exit 0;
-else
-    echo "$INPUT_FILE has unexpected extension" 1>&2;
-    exit 3;
-fi
+doas /usr/bin/chmod o+r "$INPUT_FILE"
+exit $?
