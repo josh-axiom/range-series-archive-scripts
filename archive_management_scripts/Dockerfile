@@ -12,7 +12,7 @@ COPY hf-radar-archive-manager.sh ./
 ARG USER_NAME=fspermfixer
 ARG USER_UID=5000
 
-RUN useradd --uid $USER_UID --group nogroup -m -s /bin/bash fspermfixer
+RUN useradd --uid $USER_UID --group nogroup -m -s /bin/bash $USER_NAME
 
 COPY --chown=root:root --chmod=u=r,g=r,o=r <<EOF /etc/doas.conf
 permit nopass $USER_NAME cmd /usr/bin/chmod
