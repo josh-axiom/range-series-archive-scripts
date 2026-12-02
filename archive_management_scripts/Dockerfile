@@ -9,12 +9,14 @@ WORKDIR /srv/hf-radar-archive-manager
 
 COPY hf-radar-archive-manager.sh ./
 
-ARG USER_UID=1000
+ARG USER_NAME=fspermfixer
+ARG USER_UID=5000
 
-RUN useradd --uid $USER_UID --group nogroup -m -s /bin/bash axiom
+RUN useradd --uid $USER_UID --group nogroup -m -s /bin/bash fspermfixer
 
-COPY --chown=root:$USER_UID --chmod=u=rwx,g=rx,o-rwx fix-perms.sh ./
+COPY --chown=root:root --chmod=u=r,g=r,o=r <<EOF /etc/doas.conf
+permit nopass $USER_NAME cmd /usr/bin/chmod
+EOF
 
-COPY --chown=root:root --chmod=u=r,g=r,o=r doas.conf /etc/doas.conf
 
 ENTRYPOINT ["/srv/hf-radar-archive-manager/hf-radar-archive-manager.sh"]

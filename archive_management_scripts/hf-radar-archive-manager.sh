@@ -147,10 +147,13 @@ function snapshot_configs {
       LINKDEST="--link-dest ../current"
     fi
 
-    # Find any not-readable .plist or .txt files and attempt to make them readable
-    find "$d" -type f '(' -iname "*.plist" -o "*.txt" ')' -a '!' -readable -print0 \
-        | sort -z \
-        | xargs -0 -n1 /srv/hf-radar-archive-manager/fix-perms.sh;
+    if [ ! -z "$( which doas )" ]; then
+        # Find any not-readable .plist or .txt files in the current ./Configs
+        # directory and attempt to make them readable
+        find "$d" -type f '(' -iname "*.plist" -o "*.txt" ')' -a '!' -readable -print0 \
+            | sort -z \
+            | xargs -0 -n1 doas /usr/bin/chmod o+r;
+    fi
 
     mkdir -p "${TARGET_DIR}"
     #only create a new snapshot if rsync has changes to propagate
