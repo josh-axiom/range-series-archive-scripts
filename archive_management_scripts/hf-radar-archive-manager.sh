@@ -147,9 +147,14 @@ function snapshot_configs {
       LINKDEST="--link-dest ../current"
     fi
 
+    # Find any not-readable .plist or .txt files and attempt to make them readable
+    find "$d" -type f '(' -iname "*.plist" -o "*.txt" ')' -a '!' -readable -print0 \
+        | sort -z \
+        | xargs -0 -n1 /srv/hf-radar-archive-manager/fix-perms.sh;
+
     mkdir -p "${TARGET_DIR}"
     #only create a new snapshot if rsync has changes to propagate
-    if rsync -na --delete -i $LINKDEST "${d}/" "${TARGET_DIR}/current" | grep . &> /dev/null; then
+    if rsync -na --delete -i $LINKDEST "${d}/" "${TARGET_DIR}/current" | grep -vie "permission denied" | grep . &> /dev/null; then
       echo "Creating new snapshot of config state for ${TARGET_DIR} at ${DATE}"
       if [ "$DRY_RUN" -eq "0" ]; then
         mkdir -p "$TARGET_DIR"
