@@ -18,5 +18,6 @@ if [ -r "$INPUT_FILE" ]; then
     exit 0;
 fi
 
+# Depends on chmod to be executable according to policy in /etc/doas.conf
 doas /usr/bin/chmod o+r "$INPUT_FILE"
 exit $?
